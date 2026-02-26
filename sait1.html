@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Витрина товаров</title>
   <style>
-    /* Стиль Ozon‑like: чистый белый, тени, голубые акценты */
+    /* Стиль с светло-коричневой гаммой */
     body {
       font-family: Arial, sans-serif;
       margin: 0;
-      background: #f0f2f5;
+      background: #f5efe6;  /* светло-коричневый фон */
     }
 
     header {
-      background: #cc6600;
+      background: #8b5a2b;  /* коричневый */
       color: white;
       padding: 15px 20px;
       display: flex;
@@ -48,7 +48,7 @@
     .burger div {
       width: 25px;
       height: 3px;
-      background: #fff8cc;
+      background: #f5e6d3;  /* светло-коричневый для бургера */
     }
 
     @media(max-width: 768px) {
@@ -57,7 +57,7 @@
         position: absolute;
         top: 60px;
         right: 0;
-        background: #cc6600;
+        background: #8b5a2b;  /* коричневый */
         width: 200px;
         flex-direction: column;
         padding: 15px;
@@ -71,8 +71,8 @@
     }
 
     #cartBtn {
-      background: #fff8cc;
-      color:#8b4513;
+      background: #f5e6d3;  /* светло-коричневый */
+      color: #5d3a1a;  /* темно-коричневый */
       border: none;
       padding: 8px 16px;
       border-radius: 20px;
@@ -87,9 +87,9 @@
       padding: 20px;
     }
     .product-card {
-      background: #fff8cc;
+      background: #fff5e6;  /* очень светло-коричневый */
       border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 8px rgba(139, 90, 43, 0.15);  /* коричневатая тень */
       padding: 15px;
       text-align: center;
       transition: 0.2s;
@@ -106,7 +106,7 @@
     }
 
     .product-card button {
-      background: #cc6600;
+      background: #8b5a2b;  /* коричневый */
       color: white;
       border: none;
       padding: 10px 20px;
@@ -122,13 +122,13 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0,0,0,0.6);
+      background: rgba(90, 60, 30, 0.6);  /* коричневатый оверлей */
       justify-content: center;
       align-items: center;
       z-index: 1000;
     }
     .modal-content {
-      background: #fff8cc;
+      background: #fff5e6;  /* очень светло-коричневый */
       border-radius: 12px;
       width: 90%;
       max-width: 600px;
@@ -141,6 +141,7 @@
       top: 10px;
       font-size: 26px;
       cursor: pointer;
+      color: #5d3a1a;  /* темно-коричневый */
     }
 
     .carousel {
@@ -168,12 +169,15 @@
       z-index: 10;
     }
     .carousel-buttons button {
-      background: rgba(0,0,0,0.5);
+      background: rgba(139, 90, 43, 0.7);  /* коричневый полупрозрачный */
       color: white;
       border: none;
       padding: 10px;
       cursor: pointer;
       border-radius: 6px;
+    }
+    .carousel-buttons button:hover {
+      background: #8b5a2b;  /* коричневый */
     }
 
     #cartModal .modal-content {
@@ -188,6 +192,27 @@
       display: flex;
       justify-content: space-between;
       margin-bottom: 10px;
+      padding: 5px;
+      border-bottom: 1px solid #e6d5b8;  /* светло-коричневая линия */
+    }
+
+    #contacts {
+      background: #e6d5b8;  /* светло-коричневый */
+      padding: 20px;
+      text-align: center;
+    }
+
+    #addToCartBtn {
+      background: #8b5a2b;  /* коричневый */
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    #addToCartBtn:hover {
+      background: #5d3a1a;  /* темно-коричневый */
     }
   </style>
 </head>
@@ -211,24 +236,24 @@
   </header>
 
   <div class="product-grid" id="catalog">
-    <div class="product-card" data-title="Индивидуальные занятия английским языком 4 раза в месяц" data-desc="абомемент" data-price="3600" data-images='["img1a.jpg","img1b.jpg","img1c.jpg"]'>
-      <img src="img1a.jpg" />
-      <h3>Товар 1</h3>
-      <p>Короткое описание</p>
-      <b>2900 ₽</b>
+    <div class="product-card" data-title="Занятия английским языком" data-desc="Абонемент" data-price="2400" data-images='["1.jpg"]'>
+      <img src="1.jpg" />
+      <h3>Занятия английским языком</h3>
+      <p>Абонемент</p>
+      <b>2400 ₽</b>
       <button class="buy-btn">Купить</button>
     </div>
 
-    <div class="product-card" data-title="Занятия англмийским языком" data-desc="поурочная оплата" data-price="1000" data-images='["img2a.jpg","img2b.jpg","img2c.jpg"]'>
-      <img src="img2a.jpg" />
-      <h3>Товар 2</h3>
-      <p>Короткое описание</p>
-      <b>4900 ₽</b>
+    <div class="product-card" data-title="Занятия английским языком" data-desc="поурочная оплата" data-price="4000" data-images='["2.jpg"]'>
+      <img src="2.jpg" />
+      <h3>Занятия английским языком</h3>
+      <p>Поурочная оплата</p>
+      <b>4000 ₽</b>
       <button class="buy-btn">Купить</button>
     </div>
   </div>
 
-  <div id="contacts" style="padding:20px; text-align:center;">Контакты: email@example.com | Телефон: +7 123 456 78 90</div>
+  <div id="contacts">Контакты: lyusha81@yandex.ru | Телефон: +7 968 956 44 96</div>
 
   <!-- МОДАЛЬНОЕ ОКНО ТОВАРА -->
   <div class="modal" id="productModal">
@@ -242,7 +267,7 @@
       <h2 id="modalTitle"></h2>
       <p id="modalDesc"></p>
       <div id="modalPrice" style="font-weight:bold"></div>
-      <button id="addToCartBtn" style="margin-top:15px; padding:10px 20px; background:#cc6600; color:white; border:none; border-radius:6px; cursor:pointer;">Добавить в корзину</button>
+      <button id="addToCartBtn">Добавить в корзину</button>
     </div>
   </div>
 
